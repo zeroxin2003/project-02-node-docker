@@ -4,6 +4,17 @@ const mongoose = require('mongoose');
 const app = express();
 app.use(express.json());
 
+// MongoDB 连接
+mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/devops_db', {
+  serverSelectionTimeoutMS: 30000,
+  connectTimeoutMS: 30000
+}).then(() => {
+  console.log('Connected to MongoDB');
+  initDB();
+}).catch(err => {
+  console.error('MongoDB connection error:', err.message);
+});
+
 // 访问记录 Schema
 const VisitSchema = new mongoose.Schema({
   count: { type: Number, default: 0 },
